@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>翠鮮農場 - 產地直送的新鮮蔬菜</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ef4444;
+            color: white;
+            border-radius: 9999px;
+            padding: 2px 6px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .category-pill.active {
+            background-color: #16a34a;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 導覽列 -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-green-600 flex items-center gap-2">
+                        <i class="fas fa-leaf"></i> 翠鮮農場
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 text-gray-600 font-medium">
+                    <a href="#home" class="hover:text-green-600 transition">首頁</a>
+                    <a href="#products" class="hover:text-green-600 transition">所有蔬菜</a>
+                    <a href="#about" class="hover:text-green-600 transition">關於我們</a>
+                    <a href="#contact" class="hover:text-green-600 transition">聯絡資訊</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-green-600">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="cart-badge">0</span>
+                    </button>
+                    <button class="md:hidden p-2 text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄區塊 -->
+    <section id="home" class="relative h-[500px] flex items-center justify-center text-white overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&q=80&w=2000" 
+             alt="新鮮蔬菜背景" 
+             class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">給家人最好的新鮮原味</h1>
+            <p class="text-lg md:text-xl mb-8 opacity-90">產地當天採收，24小時低溫快遞到家</p>
+            <a href="#products" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-bold text-lg transition shadow-lg">
+                立即選購
+            </a>
+        </div>
+    </section>
+
+    <!-- 特色介紹 -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="flex flex-col items-center text-center p-6 border border-gray-100 rounded-xl">
+                <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4 text-2xl">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">快速到貨</h3>
+                <p class="text-gray-500 text-sm">今日下單，明日送達，保證食材鮮度。</p>
+            </div>
+            <div class="flex flex-col items-center text-center p-6 border border-gray-100 rounded-xl">
+                <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4 text-2xl">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">農藥殘留檢驗</h3>
+                <p class="text-gray-500 text-sm">每一批蔬菜皆經過嚴格篩選，安心有保障。</p>
+            </div>
+            <div class="flex flex-col items-center text-center p-6 border border-gray-100 rounded-xl">
+                <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4 text-2xl">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">友善耕作</h3>
+                <p class="text-gray-500 text-sm">支持在地小農，推廣無農藥有機環境。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 產品列表 -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
+                <h2 class="text-3xl font-bold">熱門蔬菜</h2>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterProducts('all')" class="category-pill active px-4 py-1.5 rounded-full border border-green-600 text-green-600 text-sm font-medium transition">全部</button>
+                    <button onclick="filterProducts('leafy')" class="category-pill px-4 py-1.5 rounded-full border border-gray-300 text-gray-500 text-sm font-medium transition hover:border-green-600 hover:text-green-600">葉菜類</button>
+                    <button onclick="filterProducts('root')" class="category-pill px-4 py-1.5 rounded-full border border-gray-300 text-gray-500 text-sm font-medium transition hover:border-green-600 hover:text-green-600">根莖類</button>
+                    <button onclick="filterProducts('fruit')" class="category-pill px-4 py-1.5 rounded-full border border-gray-300 text-gray-500 text-sm font-medium transition hover:border-green-600 hover:text-green-600">茄果類</button>
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- 產品卡片將由 JS 生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡區塊 -->
+    <section id="contact" class="py-16 bg-green-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-6">加入我們，獲取每日新鮮情報</h2>
+                <p class="mb-8 opacity-80">訂閱我們的電子報，不僅能得知最新農場動態，還能獲得首購 9 折優惠碼！</p>
+                <div class="flex gap-2">
+                    <input type="email" placeholder="您的電子郵件" class="flex-1 px-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-400">
+                    <button class="bg-green-500 hover:bg-green-600 px-6 py-3 rounded-lg font-bold transition">訂閱</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-center">
+                <div class="bg-white/10 p-4 rounded-xl">
+                    <div class="text-3xl font-bold">50+</div>
+                    <div class="text-xs opacity-70">合作農場</div>
+                </div>
+                <div class="bg-white/10 p-4 rounded-xl">
+                    <div class="text-3xl font-bold">10k+</div>
+                    <div class="text-xs opacity-70">滿意客戶</div>
+                </div>
+                <div class="bg-white/10 p-4 rounded-xl">
+                    <div class="text-3xl font-bold">100%</div>
+                    <div class="text-xs opacity-70">新鮮保證</div>
+                </div>
+                <div class="bg-white/10 p-4 rounded-xl">
+                    <div class="text-3xl font-bold">24h</div>
+                    <div class="text-xs opacity-70">客服支援</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="bg-white border-t border-gray-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="text-green-600 font-bold text-xl mb-4"><i class="fas fa-leaf"></i> 翠鮮農場</div>
+            <div class="flex justify-center space-x-6 text-gray-500 mb-6">
+                <a href="#" class="hover:text-green-600"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-green-600"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-green-600"><i class="fab fa-line"></i></a>
+            </div>
+            <p class="text-gray-400 text-sm">© 2025 翠鮮農場 Fresh Farm Inc. 版權所有</p>
+        </div>
+    </footer>
+
+    <!-- 購物車側選單 -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-[60] flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center">
+            <h2 class="text-xl font-bold">您的購物車</h2>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- 購物車項目將由 JS 生成 -->
+            <p class="text-gray-500 text-center py-10">購物車目前是空的</p>
+        </div>
+
+        <div class="p-6 border-t bg-gray-50">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-600">小計</span>
+                <span id="cart-total" class="text-xl font-bold text-green-700">$0</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-xl font-bold text-lg transition shadow-lg">
+                前往結帳
+            </button>
+        </div>
+    </div>
+
+    <!-- 遮罩層 -->
+    <div id="overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300 z-[55]"></div>
+
+    <script>
+        // 產品數據
+        const products = [
+            { id: 1, name: "有機小白菜", price: 45, unit: "包", category: "leafy", img: "https://images.unsplash.com/photo-1592417817098-8fd3d9ebc4a5?auto=format&fit=crop&q=80&w=500" },
+            { id: 2, name: "優質胡蘿蔔", price: 35, unit: "袋", category: "root", img: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&q=80&w=500" },
+            { id: 3, name: "鮮甜紅番茄", price: 79, unit: "盒", category: "fruit", img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&q=80&w=500" },
+            { id: 4, name: "脆嫩青花菜", price: 55, unit: "朵", category: "leafy", img: "https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c?auto=format&fit=crop&q=80&w=500" },
+            { id: 5, name: "本地馬鈴薯", price: 40, unit: "袋", category: "root", img: "https://images.unsplash.com/photo-1518977676601-b53f02ac6d31?auto=format&fit=crop&q=80&w=500" },
+            { id: 6, name: "日本甜玉米", price: 65, unit: "支", category: "fruit", img: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&q=80&w=500" },
+            { id: 7, name: "高山高麗菜", price: 90, unit: "顆", category: "leafy", img: "https://images.unsplash.com/photo-1611105637889-3df7ed38373b?auto=format&fit=crop&q=80&w=500" },
+            { id: 8, name: "鮮採秋葵", price: 48, unit: "包", category: "fruit", img: "https://images.unsplash.com/photo-1623851031383-05b18bc41940?auto=format&fit=crop&q=80&w=500" }
+        ];
+
+        let cart = [];
+
+        // 初始化渲染產品
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden product-card transition hover:shadow-md";
+                card.innerHTML = `
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute top-2 right-2 bg-white/90 px-2 py-1 rounded text-xs font-bold text-green-700">
+                            $${p.price} / ${p.unit}
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">${p.name}</h3>
+                        <p class="text-gray-400 text-xs mb-4">產地直送，不含農藥殘留</p>
+                        <button onclick="addToCart(${p.id})" class="w-full bg-green-50 hover:bg-green-600 hover:text-white text-green-700 py-2 rounded-lg font-medium transition flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> 加入購物車
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 篩選功能
+        function filterProducts(category) {
+            document.querySelectorAll('.category-pill').forEach(btn => {
+                btn.classList.remove('active', 'bg-green-600', 'text-white');
+                btn.classList.add('border-gray-300', 'text-gray-500');
+            });
+
+            const activeBtn = event.target;
+            activeBtn.classList.add('active', 'bg-green-600', 'text-white');
+            activeBtn.classList.remove('border-gray-300', 'text-gray-500');
+
+            renderProducts(category);
+        }
+
+        // 購物車邏輯
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showNotification(`${product.name} 已加入購物車`);
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartCount.innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `<p class="text-gray-500 text-center py-10">購物車目前是空的</p>`;
+                cartTotal.innerText = `$0`;
+                return;
+            }
+
+            let total = 0;
+            cartItems.innerHTML = cart.map(item => {
+                total += item.price * item.quantity;
+                return `
+                    <div class="flex items-center gap-4 bg-gray-50 p-3 rounded-xl">
+                        <img src="${item.img}" class="w-16 h-16 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm">${item.name}</h4>
+                            <p class="text-gray-500 text-xs">$${item.price} x ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 border rounded hover:bg-white">-</button>
+                            <span class="text-sm font-medium">${item.quantity}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 border rounded hover:bg-white">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            cartTotal.innerText = `$${total}`;
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+                updateCartUI();
+            }
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('overlay');
+            const isOpen = sidebar.style.transform === 'translateX(0%)';
+            
+            sidebar.style.transform = isOpen ? 'translateX(100%)' : 'translateX(0%)';
+            overlay.style.opacity = isOpen ? '0' : '1';
+            overlay.style.pointerEvents = isOpen ? 'none' : 'auto';
+        }
+
+        function showNotification(msg) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full shadow-xl z-[100] transition-opacity duration-300";
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification("購物車還沒有東西喔！");
+                return;
+            }
+            alert("感謝您的訂購！功能演示：進入支付流程...");
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // 啟動
+        window.onload = () => {
+            renderProducts();
+        };
+    </script>
+</body>
+</html>
